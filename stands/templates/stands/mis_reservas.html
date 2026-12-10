@@ -1,0 +1,40 @@
+{% extends 'stands/base.html' %}
+
+{% block contenido %}
+<h2 class="mb-4">Mis reservas</h2>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Stand</th>
+            <th>Estado</th>
+            <th>Fecha límite</th>
+            <th>Pagado</th>
+            <th>Falta</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in reservas %}
+        <tr>
+            <td>{{ r.stand.numero }}</td>
+            <td><span class="badge bg-secondary">{{ r.get_estado_display }}</span></td>
+            <td>{{ r.fecha_limite }}</td>
+            <td>${{ r.monto_pagado }}</td>
+            <td>${{ r.saldo_pendiente }}</td>
+            <td>
+                {% if r.estado == 'PENDIENTE' %}
+                    <a class="btn btn-success btn-sm" href="{% url 'pagar' r.id %}">Pagar</a>
+                    <form method="post" action="{% url 'cancelar' r.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button class="btn btn-outline-danger btn-sm">Cancelar</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Aún no tienes reservas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

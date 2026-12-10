@@ -1,0 +1,17 @@
+{% extends 'stands/base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h2 class="mb-4">Crear cuenta</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input class="form-control mb-3" name="nombre" placeholder="Nombre de la editorial" required>
+            <input class="form-control mb-3" type="email" name="correo" placeholder="Correo" required>
+            <input class="form-control mb-3" name="telefono" placeholder="Teléfono" required>
+            <input class="form-control mb-3" type="password" name="contrasena" placeholder="Contraseña" required>
+            <button class="btn btn-success w-100">Registrarme</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

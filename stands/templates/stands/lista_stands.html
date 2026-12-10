@@ -9,6 +9,7 @@
             <th>Número</th>
             <th>Medidas</th>
             <th>Precio</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -17,10 +18,16 @@
             <td>{{ stand.numero }}</td>
             <td>{{ stand.ancho }} x {{ stand.largo }} m</td>
             <td>${{ stand.precio }}</td>
+            <td>
+                <form method="post" action="{% url 'reservar' stand.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn-primary btn-sm">Reservar</button>
+                </form>
+            </td>
         </tr>
         {% empty %}
         <tr>
-            <td colspan="3">No hay stands disponibles 😢</td>
+            <td colspan="4">No hay stands disponibles 😢</td>
         </tr>
         {% endfor %}
     </tbody>

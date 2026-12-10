@@ -1,0 +1,12 @@
+{% extends 'stands/base.html' %}
+
+{% block contenido %}
+<h2>🔑 Usar token de preventa</h2>
+<p class="text-muted">Si te apartaron un stand, mete aquí el token que te llegó en tus notificaciones.</p>
+
+<form method="post" class="col-md-5">
+    {% csrf_token %}
+    <input class="form-control mb-3" name="token" placeholder="Ej. A3F09B12" required>
+    <button class="btn btn-primary">Usar token</button>
+</form>
+{% endblock %}

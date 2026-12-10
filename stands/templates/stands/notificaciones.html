@@ -1,0 +1,17 @@
+{% extends 'stands/base.html' %}
+
+{% block contenido %}
+<h2 class="mb-4">🔔 Notificaciones</h2>
+
+{% for n in notificaciones %}
+    <div class="border rounded p-3 mb-2 {% if not n.leida %}border-primary bg-primary-subtle{% endif %}">
+        <div class="d-flex justify-content-between">
+            <strong>{{ n.asunto }}</strong>
+            <small class="text-muted">{{ n.fecha|date:"d/m/Y H:i" }}</small>
+        </div>
+        <div>{{ n.mensaje }}</div>
+    </div>
+{% empty %}
+    <p>No tienes notificaciones.</p>
+{% endfor %}
+{% endblock %}

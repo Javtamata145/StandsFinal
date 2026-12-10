@@ -61,6 +61,9 @@ class Reserva(models.Model):
     def __str__(self):
         return f"Reserva {self.id} - {self.usuario} - {self.stand}"
 
+    def saldo_pendiente(self):
+        return self.stand.precio - self.monto_pagado
+
 
 class Pago(models.Model):
     reserva = models.ForeignKey(Reserva, on_delete=models.PROTECT)

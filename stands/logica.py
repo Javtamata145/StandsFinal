@@ -4,6 +4,7 @@ import secrets
 
 from django.contrib.auth.hashers import make_password
 from django.utils import timezone
+from django.contrib.auth.hashers import check_password
 
 from .models import (
     Usuario, Stand, Reserva, Pago, TransferenciaBloqueados, Notificacion,
@@ -255,3 +256,11 @@ def cancelar_bloqueo(bloqueo):
     stand.estado = EstadoStand.DISPONIBLE
     stand.save()
     return bloqueo
+
+###################LOGIN#########################
+
+def iniciar_sesion(correo, contrasena):
+    usuario = Usuario.objects.filter(correo=correo).first()
+    if usuario is None or not check_password(contrasena, usuario.contrasena_hash):
+        raise ValueError("Correo o contraseña incorrectos")
+    return usuario
